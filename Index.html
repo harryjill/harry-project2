@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a08">
+<title>HARRY PROJECT</title>
+
+<style>
+:root {
+ --bg:#050a08;
+ --panel:#0b1510;
+ --green:#00ff9c;
+ --muted:#8ba99a;
+ --border:#174b34;
+ --red:#ff5353;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body {
+ background:var(--bg);
+ color:var(--green);
+ font-family:monospace;
+ min-height:100vh;
+}
+
+button,input,select {
+ font-family:inherit;
+}
+
+button {
+ cursor:pointer;
+}
+
+#loading {
+ position:fixed;
+ inset:0;
+ z-index:999;
+ background:#030705;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+}
+
+.loading-logo {
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:4px;
+ text-shadow:0 0 20px var(--green);
+}
+
+.loading-bar {
+ width:220px;
+ height:5px;
+ background:#173326;
+ margin:25px;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.loading-progress {
+ height:100%;
+ width:0;
+ background:var(--green);
+ box-shadow:0 0 15px var(--green);
+ transition:width .15s;
+}
+
+#loadingPercent {
+ font-size:12px;
+ color:var(--muted);
+}
+
+#app {
+ display:none;
+ min-height:100vh;
+}
+
+header {
+ padding:20px;
+ border-bottom:1px solid var(--border);
+ background:#07100b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+header h1 {
+ font-size:19px;
+ letter-spacing:2px;
+ text-shadow:0 0 12px var(--green);
+}
+
+.header-status {
+ font-size:10px;
+ color:var(--muted);
+ margin-top:6px;
+}
+
+#menuButton {
+ background:transparent;
+ color:var(--green);
+ border:1px solid var(--border);
+ padding:10px 13px;
+ border-radius:5px;
+}
+
+.layout {
+ display:flex;
+ min-height:calc(100vh - 75px);
+}
+
+nav {
+ width:205px;
+ background:#07100b;
+ border-right:1px solid var(--border);
+ padding:15px;
+ flex-shrink:0;
+}
+
+nav button {
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:13px;
+ margin-bottom:8px;
+ background:transparent;
+ color:var(--muted);
+ border:1px solid transparent;
+ border-radius:5px;
+ font-size:12px;
+}
+
+nav button.active,
+nav button:hover {
+ border-color:var(--green);
+ color:var(--green);
+ background:#0c2115;
+}
+
+main {
+ flex:1;
+ padding:22px;
+ min-width:0;
+ max-width:1100px;
+}
+
+.page {
+ display:none;
+}
+
+.page.active {
+ display:block;
+}
+
+.page-title {
+ font-size:20px;
+ margin-bottom:7px;
+}
+
+.subtitle {
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:22px;
+ line-height:1.7;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+
+.card {
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:18px;
+ margin-bottom:15px;
+ min-width:0;
+}
+
+.card h3 {
+ font-size:13px;
+ margin-bottom:12px;
+}
+
+.card p {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+}
+
+.stat {
+ font-size:26px;
+ margin:10px 0;
+}
+
+label {
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin:13px 0 7px;
+}
+
+input,select {
+ width:100%;
+ background:#030906;
+ border:1px solid var(--border);
+ padding:12px;
+ color:var(--green);
+ border-radius:5px;
+ outline:none;
+}
+
+input:focus,select:focus {
+ border-color:var(--green);
+}
+
+.btn {
+ background:var(--green);
+ color:#00170c;
+ border:none;
+ padding:12px;
+ width:100%;
+ border-radius:5px;
+ font-weight:bold;
+ margin-top:12px;
+ font-size:12px;
+}
+
+.btn.secondary {
+ background:#10291b;
+ color:var(--green);
+ border:1px solid var(--border);
+}
+
+.btn.danger {
+ background:#351010;
+ color:#ff8585;
+ border:1px solid #702020;
+}
+
+.output {
+ background:#020805;
+ border:1px solid var(--border);
+ padding:13px;
+ border-radius:5px;
+ color:#fff;
+ word-break:break-all;
+ font-size:12px;
+ margin-top:10px;
+ min-height:40px;
+}
+
+.badge {
+ display:inline-block;
+ padding:5px 8px;
+ border:1px solid var(--border);
+ border-radius:4px;
+ font-size:10px;
+ color:var(--green);
+ margin:5px 0;
+}
+
+.preview {
+ width:130px;
+ height:130px;
+ border-radius:10px;
+ border:1px solid var(--green);
+ object-fit:cover;
+ display:none;
+ margin-top:15px;
+}
+
+.log {
+ border-bottom:1px solid var(--border);
+ padding:10px 0;
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.6;
+}
+
+.small {
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+footer {
+ text-align:center;
+ color:#456b56;
+ font-size:10px;
+ padding:25px;
+}
+
+@media(max-width:650px) {
+ .layout {display:block}
+ nav {
+  display:none;
+  width:100%;
+  border-right:0;
+  border-bottom:1px solid var(--border);
+ }
+ nav.open {display:block}
+ main {padding:15px}
+ .grid {grid-template-columns:1fr}
+ header h1 {font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+ <div class="loading-logo">HARRY PROJECT</div>
+ <p class="small" style="margin-top:15px">
+ INITIALIZING SYSTEM...
+ </p>
+ <div class="loading-bar">
+  <div class="loading-progress" id="progress"></div>
+ </div>
+ <p id="loadingPercent">0%</p>
+</div>
+
+<div id="app">
+
+<header>
+ <div>
+  <h1>HARRY PROJECT</h1>
+  <p class="header-status">CYBER MANAGEMENT SYSTEM</p>
+ </div>
+ <button id="menuButton" onclick="toggleMenu()">☰ MENU</button>
+</header>
+
+<div class="layout">
+
+<nav id="navigation">
+ <button class="active" onclick="showPage('dashboard',this)">⌂ DASHBOARD</button>
+ <button onclick="showPage('account',this)">◈ ACCOUNT SETUP</button>
+ <button onclick="showPage('password',this)">▣ PASSWORD GENERATOR</button>
+ <button onclick="showPage('profile',this)">▧ PROFILE MANAGER</button>
+ <button onclick="showPage('email',this)">✉ EMAIL MANAGER</button>
+ <button onclick="showPage('database',this)">▤ DATABASE</button>
+ <button onclick="showPage('logs',this)">⌘ ACTIVITY LOGS</button>
+ <button onclick="showPage('settings',this)">⚙ SETTINGS</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+ <h2 class="page-title">SYSTEM DASHBOARD</h2>
+ <p class="subtitle">Welcome to HARRY PROJECT.</p>
+
+ <div class="grid">
+  <div class="card">
+   <h3>SYSTEM STATUS</h3>
+   <div class="stat">ONLINE</div>
+   <span class="badge">● ACTIVE</span>
+  </div>
+
+  <div class="card">
+   <h3>DATABASE</h3>
+   <div class="stat" id="dbStatus">READY</div>
+   <p>Local storage system</p>
+  </div>
+
+  <div class="card">
+   <h3>INTERNET CONNECTION</h3>
+   <div class="stat" id="networkStatus">CHECKING</div>
+   <p>Network connectivity</p>
+  </div>
+
+  <div class="card">
+   <h3>ACTIVITY LOGS</h3>
+   <div class="stat" id="logCount">0</div>
+   <p>Recorded activities</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>QUICK INFORMATION</h3>
+  <p>Application: HARRY PROJECT</p>
+  <p>Version: 1.1.0</p>
+  <p>Platform: Android / Web</p>
+  <p>Storage: IndexedDB</p>
+  <p>Security: Web Crypto API</p>
+ </div>
+</section>
+
+<!-- ACCOUNT SETUP -->
+
+<section class="page" id="account">
+ <h2 class="page-title">ACCOUNT SETUP</h2>
+ <p class="subtitle">
+ Prepare your account information before visiting the official registration page.
+ </p>
+
+ <div class="card">
+  <h3>ACCOUNT INFORMATION</h3>
+
+  <label>Full Name</label>
+  <input id="fullName" placeholder="Enter your name">
+
+  <label>Email Address</label>
+  <input id="emailAddress" type="email" placeholder="Enter your email">
+
+  <label>Birthday</label>
+  <input id="birthday" type="date">
+
+  <button class="btn" onclick="saveAccount()">
+  SAVE INFORMATION
+  </button>
+
+  <button class="btn secondary" onclick="openFacebook()">
+  OPEN OFFICIAL FACEBOOK REGISTRATION
+  </button>
+
+  <p class="small" style="margin-top:12px">
+  Registration and verification must be completed directly through Facebook.
+  </p>
+ </div>
+</section>
+
+<!-- PASSWORD GENERATOR -->
+
+<section class="page" id="password">
+ <h2 class="page-title">PASSWORD GENERATOR</h2>
+ <p class="subtitle">Generate a unique and strong password.</p>
+
+ <div class="card">
+  <h3>SECURE PASSWORD</h3>
+
+  <label>Password Length</label>
+  <select id="passLength">
+   <option value="12">12 Characters</option>
+   <option value="16" selected>16 Characters</option>
+   <option value="20">20 Characters</option>
+   <option value="24">24 Characters</option>
+   <option value="32">32 Characters</option>
+  </select>
+
+  <button class="btn" onclick="generatePassword()">
+  GENERATE PASSWORD
+  </button>
+
+  <div class="output" id="passwordOutput">
+  Your password will appear here.
+  </div>
+
+  <button class="btn secondary" onclick="copyPassword()">
+  COPY PASSWORD
+  </button>
+
+  <p class="small" style="margin-top:12px">
+  Passwords are generated locally. They are not automatically saved.
+  </p>
+ </div>
+</section>
+
+<!-- PROFILE MANAGER -->
+
+<section class="page" id="profile">
+ <h2 class="page-title">PROFILE MANAGER</h2>
+ <p class="subtitle">Choose and preview a profile picture.</p>
+
+ <div class="card">
+  <h3>IMAGE UPLOAD</h3>
+
+  <input type="file" id="photoInput" accept="image/*">
+
+  <img id="photoPreview" class="preview">
+
+  <p class="small" style="margin-top:15px">
+  Images are previewed locally. Upload them manually through the official service.
+  </p>
+ </div>
+</section>
+
+<!-- EMAIL MANAGER -->
+
+<section class="page" id="email">
+ <h2 class="page-title">EMAIL MANAGER</h2>
+ <p class="subtitle">Email integration center.</p>
+
+ <div class="card">
+  <h3>INBOX CONNECTION</h3>
+  <span class="badge">NOT CONNECTED</span>
+
+  <p style="margin-top:12px">
+  An authorized email API connection is required to read messages.
+  </p>
+
+  <button class="btn secondary"
+  onclick="window.open('https://temp-mail.org/','_blank','noopener')">
+  OPEN TEMP-MAIL
+  </button>
+
+  <p class="small" style="margin-top:12px">
+  This button opens the external service. It does not connect or read its inbox.
+  </p>
+ </div>
+</section>
+
+<!-- DATABASE -->
+
+<section class="page" id="database">
+ <h2 class="page-title">LOCAL DATABASE</h2>
+ <p class="subtitle">Manage your locally stored application information.</p>
+
+ <div class="card">
+  <h3>BACKUP SYSTEM</h3>
+  <p>Export saved account information and settings.</p>
+  <button class="btn" onclick="exportBackup()">EXPORT BACKUP</button>
+
+  <label>Restore Backup</label>
+  <input type="file" id="restoreFile" accept=".json,application/json">
+  <button class="btn secondary" onclick="importBackup()">RESTORE BACKUP</button>
+ </div>
+
+ <div class="card">
+  <h3>DATABASE INFORMATION</h3>
+  <p id="databaseInfo">Checking database...</p>
+ </div>
+</section>
+
+<!-- LOGS -->
+
+<section class="page" id="logs">
+ <h2 class="page-title">ACTIVITY LOGS</h2>
+ <p class="subtitle">Application activity records.</p>
+
+ <div class="card">
+  <div id="logList"></div>
+  <button class="btn danger" onclick="clearLogs()">CLEAR LOGS</button>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+ <h2 class="page-title">SYSTEM SETTINGS</h2>
+ <p class="subtitle">Manage application preferences.</p>
+
+ <div class="card">
+  <h3>APPLICATION INFORMATION</h3>
+  <p>HARRY PROJECT</p>
+  <p>Version 1.1.0</p>
+  <p>Mobile Cyber Dashboard</p>
+
+  <button class="btn secondary" onclick="checkSystem()">
+  RUN SYSTEM CHECK
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>DATA MANAGEMENT</h3>
+  <p>Clear locally saved application information.</p>
+  <button class="btn danger" onclick="clearDatabase()">
+  CLEAR LOCAL DATA
+  </button>
+ </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+ HARRY PROJECT © 2026
+ <br> CYBER MANAGEMENT SYSTEM
+</footer>
+
+</div>
+
+<script>
+
+/* APPLICATION INITIALIZATION */
+
+let db;
+let generatedPassword = "";
+
+const DB_NAME = "HarryProjectDB";
+const DB_VERSION = 1;
+
+function initialize() {
+
+ const progress = document.getElementById("progress");
+ const percent = document.getElementById("loadingPercent");
+
+ let value = 0;
+
+ const timer = setInterval(() => {
+
+  value += Math.floor(Math.random() * 8) + 3;
+
+  if(value >= 100) value = 100;
+
+  progress.style.width = value + "%";
+  percent.textContent = value + "%";
+
+  if(value === 100) {
+   clearInterval(timer);
+
+   setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    initDatabase();
+    updateNetwork();
+    addLog("Application initialized.");
+
+   },300);
+  }
+
+ },80);
+}
+
+/* NAVIGATION */
+
+function showPage(page,button) {
+
+ document.querySelectorAll(".page").forEach(p => {
+  p.classList.remove("active");
+ });
+
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b => {
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ document.getElementById("navigation").classList.remove("open");
+
+}
+
+function toggleMenu() {
+ document.getElementById("navigation").classList.toggle("open");
+}
+
+/* DATABASE */
+
+function initDatabase() {
+
+ if(!window.indexedDB) {
+  document.getElementById("dbStatus").textContent = "UNAVAILABLE";
+  addLog("IndexedDB unavailable.");
+  return;
+ }
+
+ const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+ request.onupgradeneeded = function(event) {
+
+  const database = event.target.result;
+
+  if(!database.objectStoreNames.contains("accounts")) {
+   database.createObjectStore("accounts",{
+    keyPath:"id",
+    autoIncrement:true
+   });
+  }
+
+  if(!database.objectStoreNames.contains("settings")) {
+   database.createObjectStore("settings",{
+    keyPath:"key"
+   });
+  }
+
+ };
+
+ request.onsuccess = function(event) {
+  db = event.target.result;
+  document.getElementById("dbStatus").textContent = "READY";
+  updateDatabaseInfo();
+  addLog("Database connected.");
+ };
+
+ request.onerror = function() {
+  document.getElementById("dbStatus").textContent = "ERROR";
+  addLog("Database connection failed.");
+ };
+
+}
+
+function saveAccount() {
+
+ if(!db) {
+  alert("Database is not ready.");
+  return;
+ }
+
+ const name = document.getElementById("fullName").value.trim();
+ const email = document.getElementById("emailAddress").value.trim();
+ const birthday = document.getElementById("birthday").value;
+
+ if(!name || !email || !birthday) {
+  alert("Please complete all fields.");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  alert("Please enter a valid email address.");
+  return;
+ }
+
+ const account = {
+  name,
+  email,
+  birthday,
+  createdAt:new Date().toISOString()
+ };
+
+ const transaction = db.transaction(["accounts"],"readwrite");
+
+ transaction.objectStore("accounts").add(account);
+
+ transaction.oncomplete = function() {
+  alert("Information saved successfully!");
+  addLog("Account information saved.");
+  updateDatabaseInfo();
+ };
+
+ transaction.onerror = function() {
+  alert("Unable to save information.");
+  addLog("Account save error.");
+ };
+
+}
+
+function updateDatabaseInfo() {
+
+ if(!db) return;
+
+ const request = db.transaction("accounts","readonly")
+ .objectStore("accounts").count();
+
+ request.onsuccess = function() {
+  document.getElementById("databaseInfo").textContent =
+  "Saved records: " + request.result;
+ };
+
+}
+
+/* PASSWORD GENERATOR */
+
+function generatePassword() {
+
+ if(!window.crypto || !crypto.getRandomValues) {
+  alert("Secure password generation is unavailable.");
+  return;
+ }
+
+ const chars =
+ "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+
+ const length = Number(document.getElementById("passLength").value);
+
+ const random = new Uint32Array(length);
+
+ crypto.getRandomValues(random);
+
+ generatedPassword = "";
+
+ for(let i=0;i<length;i++) {
+  generatedPassword += chars[random[i] % chars.length];
+ }
+
+ document.getElementById("passwordOutput").textContent =
+ generatedPassword;
+
+ addLog("Secure password generated locally.");
+
+}
+
+async function copyPassword() {
+
+ if(!generatedPassword) {
+  alert("Generate a password first.");
+  return;
+ }
+
+ try {
+  await navigator.clipboard.writeText(generatedPassword);
+  alert("Password copied!");
+ } catch(error) {
+  alert("Clipboard unavailable. Please copy it manually.");
+ }
+
+}
+
+/* PROFILE IMAGE */
+
+document.getElementById("photoInput").addEventListener("change",function(event) {
+
+ const file = event.target.files[0];
+
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")) {
+  alert("Please select an image file.");
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024) {
+  alert("Maximum image size is 5 MB.");
+  return;
+ }
+
+ const reader = new FileReader();
+
+ reader.onload = function(e) {
+
+  const preview = document.getElementById("photoPreview");
+
+  preview.src = e.target.result;
+  preview.style.display = "block";
+
+  addLog("Profile picture preview loaded.");
+
+ };
+
+ reader.onerror = function() {
+  alert("Unable to read image.");
+ };
+
+ reader.readAsDataURL(file);
+
+});
+
+/* FACEBOOK */
+
+function openFacebook() {
+ window.open(
+  "https://www.facebook.com/reg/",
+  "_blank",
+  "noopener"
+ );
+
+ addLog("Official Facebook registration opened.");
+}
+
+/* NETWORK MONITOR */
+
+function updateNetwork() {
+
+ const status = document.getElementById("networkStatus");
+
+ status.textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
+
+}
+
+window.addEventListener("online",updateNetwork);
+window.addEventListener("offline",updateNetwork);
+
+/* ACTIVITY LOGS */
+
+function getLogs() {
+ try {
+  return JSON.parse(localStorage.getItem("harry_logs") || "[]");
+ } catch(error) {
+  return [];
+ }
+}
+
+function addLog(message) {
+
+ try {
+
+  const logs = getLogs();
+
+  logs.unshift({
+   message,
+   time:new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+   "harry_logs",
+   JSON.stringify(logs.slice(0,100))
+  );
+
+  updateLogs();
+
+ } catch(error) {
+  console.error("Log error:",error);
+ }
+
+}
+
+function updateLogs() {
+
+ const logs = getLogs();
+
+ const list = document.getElementById("logList");
+
+ if(!list) return;
+
+ list.innerHTML = "";
+
+ logs.forEach(log => {
+
+  const item = document.createElement("div");
+  item.className = "log";
+
+  const message = document.createElement("div");
+  message.textContent = log.message;
+
+  const time = document.createElement("div");
+  time.textContent = log.time;
+
+  item.append(message,time);
+  list.appendChild(item);
+
+ });
+
+ document.getElementById("logCount").textContent = logs.length;
+
+}
+
+function clearLogs() {
+
+ if(!confirm("Clear all activity logs?")) return;
+
+ localStorage.removeItem("harry_logs");
+ updateLogs();
+
+}
+
+/* BACKUP */
+
+function exportBackup() {
+
+ if(!db) {
+  alert("Database is not ready.");
+  return;
+ }
+
+ const transaction = db.transaction("accounts","readonly");
+
+ const request = transaction.objectStore("accounts").getAll();
+
+ request.onsuccess = function() {
+
+  const backup = {
+   application:"HARRY PROJECT",
+   version:"1.1.0",
+   date:new Date().toISOString(),
+   accounts:request.result,
+   logs:getLogs()
+  };
+
+  const blob = new Blob(
+   [JSON.stringify(backup,null,2)],
+   {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "harry-project-backup.json";
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  addLog("Backup exported.");
+
+ };
+
+}
+
+function importBackup() {
+
+ const file = document.getElementById("restoreFile").files[0];
+
+ if(!file) {
+  alert("Select a backup file.");
+  return;
+ }
+
+ if(!confirm("Import this backup?")) return;
+
+ const reader = new FileReader();
+
+ reader.onload = function() {
+
+  try {
+
+   const backup = JSON.parse(reader.result);
+
+   if(backup.application !== "HARRY PROJECT" ||
+      !Array.isArray(backup.accounts)) {
+    throw new Error("Invalid backup.");
+   }
+
+   if(!db) throw new Error("Database unavailable.");
+
+   const transaction = db.transaction("accounts","readwrite");
+   const store = transaction.objectStore("accounts");
+
+   backup.accounts.forEach(account => {
+    store.add({
+     name:String(account.name || ""),
+     email:String(account.email || ""),
+     birthday:String(account.birthday || ""),
+     createdAt:account.createdAt || new Date().toISOString()
+    });
+   });
+
+   transaction.oncomplete = function() {
+    alert("Backup restored.");
+    addLog("Backup restored.");
+    updateDatabaseInfo();
+   };
+
+   transaction.onerror = function() {
+    alert("Restore failed.");
+   };
+
+  } catch(error) {
+   alert("Invalid or unreadable backup file.");
+  }
+
+ };
+
+ reader.readAsText(file);
+
+}
+
+/* CLEAR DATABASE */
+
+function clearDatabase() {
+
+ if(!confirm("Permanently clear saved local account information?")) return;
+
+ if(!db) {
+  alert("Database unavailable.");
+  return;
+ }
+
+ const transaction = db.transaction("accounts","readwrite");
+
+ transaction.objectStore("accounts").clear();
+
+ transaction.oncomplete = function() {
+  alert("Local account information cleared.");
+  addLog("Local database cleared.");
+  updateDatabaseInfo();
+ };
+
+}
+
+/* SYSTEM CHECK */
+
+function checkSystem() {
+
+ const checks = [
+  "JavaScript: OK",
+  "Local storage: " + (typeof localStorage !== "undefined" ? "OK" : "UNAVAILABLE"),
+  "IndexedDB: " + (window.indexedDB ? "OK" : "UNAVAILABLE"),
+  "Secure random generator: " + (window.crypto?.getRandomValues ? "OK" : "UNAVAILABLE"),
+  "Network: " + (navigator.onLine ? "ONLINE" : "OFFLINE")
+ ];
+
+ alert(checks.join("\n"));
+
+ addLog("System diagnostics completed.");
+
+}
+
+/* ERROR HANDLER */
+
+window.addEventListener("error",function(event) {
+
+ console.error(event.error);
+
+ try {
+  addLog("Application error detected: " + event.message);
+ } catch(error) {}
+
+});
+
+window.addEventListener("unhandledrejection",function(event) {
+
+ console.error(event.reason);
+
+ addLog("Unhandled application operation detected.");
+
+});
+
+/* START */
+
+initialize();
+
+</script>
+
+</body>
+</html>
