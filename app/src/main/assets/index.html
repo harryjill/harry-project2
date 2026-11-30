@@ -3,722 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050a08">
+<meta name="theme-color" content="#07130f">
 <title>HARRY PROJECT</title>
 
 <style>
-:root {
-  --bg:#050a08;
-  --panel:#0b1510;
-  --panel2:#101e16;
-  --green:#00ff88;
-  --green2:#00c96b;
-  --text:#e6fff0;
-  --muted:#8ca99a;
-  --border:rgba(0,255,136,.18);
-  --red:#ff5b67;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+ margin:0;background:#07130f;color:#eafff3;
+ font-family:Arial,sans-serif;padding:18px;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
-  padding:20px 16px;
-  background:linear-gradient(135deg,#07150d,#0d2418);
-  border-bottom:1px solid var(--border);
-}
-.brand{
-  color:var(--green);
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.subtitle{color:var(--muted);font-size:12px;margin-top:5px}
-.status{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  margin-top:12px;
-  color:var(--green);
-  font-size:11px;
-}
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 10px var(--green);
-}
-nav{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:12px;
-  background:#08110c;
-  border-bottom:1px solid var(--border);
-}
-nav button{
-  white-space:nowrap;
-  background:var(--panel);
-  color:var(--muted);
-  border:1px solid var(--border);
-  padding:10px 13px;
-  border-radius:9px;
-  font-size:12px;
-}
-nav button.active{
-  color:#001b0d;
-  background:var(--green);
-  font-weight:bold;
-}
-main{padding:15px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
+.container{max-width:550px;margin:auto}
+header{text-align:center;padding:22px 10px}
+.logo{font-size:30px;font-weight:900;color:#36f59a}
+.subtitle{color:#8ba99a;font-size:13px}
 .card{
-  background:linear-gradient(145deg,var(--panel),#0a120e);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  margin-bottom:14px;
+ background:#10231b;border:1px solid #214735;
+ border-radius:17px;padding:18px;margin-bottom:16px;
 }
-h2{font-size:18px;margin:0 0 8px}
-h3{font-size:14px;color:var(--green);margin:0 0 12px}
-p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
-label{
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin:13px 0 6px;
+h2{font-size:17px;margin-top:0;color:#54f5a3}
+label{display:block;font-size:12px;color:#a7c9b5;margin:14px 0 7px}
+input{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #315c43;background:#071810;
+ color:white;outline:none;font-size:14px;
 }
-input,select{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  background:#050d08;
-  color:var(--text);
-  outline:none;
+input:focus{border-color:#36f59a}
+button{
+ border:0;border-radius:10px;padding:13px;
+ font-weight:bold;cursor:pointer;font-size:13px;
 }
-input:focus,select:focus{border-color:var(--green)}
-.btn{
-  background:var(--green);
-  color:#001b0d;
-  border:0;
-  padding:11px 14px;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:12px;
-  margin-top:12px;
+.primary{background:#32e88c;color:#062014;width:100%;margin-top:15px}
+.secondary{background:#1d3b2b;color:#baffd5}
+.danger{background:#482020;color:#ffbaba}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.password{display:flex;gap:7px}
+.password input{flex:1;min-width:0}
+.small{font-size:11px;color:#8eae9b;line-height:1.5}
+.photo{
+ width:105px;height:105px;border-radius:50%;
+ border:2px dashed #36f59a;object-fit:cover;
+ display:block;margin:12px auto;
+ background:#071810;
 }
-.btn.secondary{
-  background:#14271b;
-  border:1px solid var(--border);
-  color:var(--green);
+.record{
+ padding:13px;border-radius:10px;background:#0a1912;
+ margin-top:10px;border:1px solid #234632;
+ overflow-wrap:anywhere;
 }
-.btn.danger{
-  background:#351218;
-  color:#ff9aa2;
-  border:1px solid #70232e;
-}
-.btn.full{width:100%}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.stat{
-  background:#0b1710;
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-}
-.stat strong{
-  display:block;
-  color:var(--green);
-  font-size:23px;
-}
-.stat span{font-size:11px;color:var(--muted)}
-.account{
-  padding:12px;
-  margin-top:10px;
-  background:#07110b;
-  border:1px solid var(--border);
-  border-radius:9px;
-  overflow-wrap:anywhere;
-}
-.account strong{color:var(--green)}
-.account small{display:block;color:var(--muted);margin-top:5px}
-.profile-preview{
-  width:90px;height:90px;object-fit:cover;
-  border-radius:50%;border:2px solid var(--green);
-  display:none;margin-top:12px;
-}
-.log{
-  border-bottom:1px solid var(--border);
-  padding:9px 0;
-  color:var(--muted);
-  font-size:11px;
-}
-footer{
-  text-align:center;
-  color:#547060;
-  font-size:10px;
-  padding:25px 10px;
-}
-@media(max-width:430px){
-  main{padding:11px}
-  .grid{gap:8px}
-}
+.record strong{color:#54f5a3}
+.hidden{display:none}
+footer{text-align:center;color:#587564;font-size:11px;padding:15px}
 </style>
 </head>
 
 <body>
+<div class="container">
 
 <header>
-  <div class="brand">HARRY PROJECT</div>
-  <div class="subtitle">PERSONAL ACCOUNT MANAGEMENT DASHBOARD</div>
-  <div class="status"><span class="dot"></span> LOCAL SYSTEM ACTIVE</div>
+ <div class="logo">HARRY PROJECT</div>
+ <div class="subtitle">PERSONAL REGISTRATION ASSISTANT</div>
 </header>
 
-<nav>
-  <button class="active" onclick="showPage('home',this)">Dashboard</button>
-  <button onclick="showPage('accounts',this)">Accounts</button>
-  <button onclick="showPage('tools',this)">Tools</button>
-  <button onclick="showPage('profile',this)">Profile</button>
-  <button onclick="showPage('database',this)">Database</button>
-  <button onclick="showPage('settings',this)">Settings</button>
-</nav>
+<div class="card">
+ <h2>01 / Personal Information</h2>
 
-<main>
+ <label>First Name</label>
+ <input id="first" placeholder="Enter your real first name">
 
-<section id="home" class="page active">
-  <div class="card">
-    <h2>Welcome Back 👋</h2>
-    <p>Welcome to your personal HARRY PROJECT dashboard.</p>
-    <div class="grid">
-      <div class="stat">
-        <strong id="accountCount">0</strong>
-        <span>Saved Accounts</span>
-      </div>
-      <div class="stat">
-        <strong id="logCount">0</strong>
-        <span>Activity Logs</span>
-      </div>
-    </div>
-  </div>
+ <label>Middle Name</label>
+ <input id="middle" placeholder="Enter your middle name (optional)">
 
-  <div class="card">
-    <h3>QUICK ACTIONS</h3>
-    <button class="btn full" onclick="showPage('accounts')">＋ Add New Account</button>
-    <button class="btn secondary full" onclick="showPage('tools')">Open Tools</button>
-    <button class="btn secondary full" onclick="showPage('database')">Manage Backup</button>
-  </div>
+ <label>Last Name</label>
+ <input id="last" placeholder="Enter your real last name">
 
-  <div class="card">
-    <h3>RECENT ACTIVITY</h3>
-    <div id="recentLogs" class="muted">No activity yet.</div>
-  </div>
-</section>
+ <label>Birthday</label>
+ <input id="birthday" type="date">
 
-<section id="accounts" class="page">
-  <div class="card">
-    <h2>Account Setup</h2>
-    <p>Save your account details locally on this device.</p>
+ <p class="small">For actual registration, use your accurate personal information. You must be at least 18 years old for this assistant.</p>
+</div>
 
-    <label>Account Name</label>
-    <input id="accName" placeholder="Enter account name">
+<div class="card">
+ <h2>02 / Email Information</h2>
 
-    <label>Email Address</label>
-    <input id="accEmail" type="email" placeholder="Enter email address">
+ <label>Permanent Email Address</label>
+ <input id="email" type="email" placeholder="yourname@gmail.com">
 
-    <label>Birthday</label>
-    <input id="accBirthday" type="date">
+ <p class="small">
+ Use an email account that you own and can recover. Create it directly with your chosen email provider and configure its recovery options.
+ </p>
+</div>
 
-    <button class="btn full" onclick="saveAccount()">SAVE ACCOUNT</button>
-  </div>
+<div class="card">
+ <h2>03 / Password Generator</h2>
 
-  <div class="card">
-    <h3>SAVED ACCOUNTS</h3>
-    <div id="accountList" class="muted">Loading accounts...</div>
-  </div>
+ <label>Generated Password</label>
+ <div class="password">
+  <input id="password" type="text" placeholder="Generate a strong password">
+  <button class="secondary" onclick="togglePassword()">Hide</button>
+ </div>
 
-  <div class="card">
-    <h3>OFFICIAL FACEBOOK REGISTRATION</h3>
-    <p>Create an account manually through Facebook's official registration page.</p>
-    <button class="btn secondary full"
-      onclick="openExternal('https://www.facebook.com/reg/')">
-      OPEN FACEBOOK REGISTRATION
-    </button>
-  </div>
-</section>
+ <div class="row">
+  <button class="secondary" onclick="generatePassword()" style="margin-top:10px">Generate</button>
+  <button class="secondary" onclick="copyPassword()" style="margin-top:10px">Copy</button>
+ </div>
 
-<section id="tools" class="page">
-  <div class="card">
-    <h2>Password Generator</h2>
-    <p>Generate a strong random password on your device.</p>
+ <p class="small">A strong random password will be generated. Keep it private and do not reuse it on other websites.</p>
+</div>
 
-    <label>Password Length</label>
-    <select id="passLength">
-      <option value="12">12 Characters</option>
-      <option value="16" selected>16 Characters</option>
-      <option value="20">20 Characters</option>
-      <option value="24">24 Characters</option>
-      <option value="32">32 Characters</option>
-    </select>
+<div class="card">
+ <h2>04 / Profile Photo</h2>
 
-    <button class="btn full" onclick="generatePassword()">GENERATE PASSWORD</button>
+ <img id="preview" class="photo" alt="Profile preview">
 
-    <label>Generated Password</label>
-    <input id="generatedPassword" readonly placeholder="Your password will appear here">
+ <label>Select Photo</label>
+ <input id="photo" type="file" accept="image/*">
 
-    <button class="btn secondary full" onclick="copyPassword()">COPY PASSWORD</button>
-  </div>
+ <p class="small">Your selected photo is previewed here. Only use a photo you have permission to use.</p>
+</div>
 
-  <div class="card">
-    <h3>EMAIL MANAGER</h3>
-    <p>Open Temp-Mail in your browser. This is an external website and does not connect to an inbox inside this app.</p>
-    <button class="btn full" onclick="openExternal('https://temp-mail.org/')">
-      OPEN TEMP-MAIL
-    </button>
-  </div>
-</section>
+<div class="card">
+ <h2>05 / Save Registration Details</h2>
 
-<section id="profile" class="page">
-  <div class="card">
-    <h2>Profile Preview</h2>
-    <p>Select an image from your device.</p>
+ <button class="primary" onclick="saveRecord()">SAVE DETAILS</button>
 
-    <label>Choose Profile Image</label>
-    <input type="file" id="profileImage" accept="image/*" onchange="previewImage(event)">
+ <p id="message" class="small"></p>
+</div>
 
-    <img id="imagePreview" class="profile-preview" alt="Profile preview">
-  </div>
+<div class="card">
+ <h2>06 / Saved Records</h2>
+ <div id="records"></div>
+ <button class="secondary" onclick="showRecords()" style="width:100%;margin-top:12px">REFRESH RECORDS</button>
+</div>
 
-  <div class="card">
-    <h3>ABOUT PROJECT</h3>
-    <p>HARRY PROJECT is a personal mobile dashboard for account organization, password generation, local records, and backup management.</p>
-    <p>Version 1.0 — Android Edition</p>
-  </div>
-</section>
+<div class="card">
+ <h2>07 / Facebook Registration</h2>
+ <p class="small">
+ Review your information first. You will complete registration yourself on Facebook's official website. No automatic account creation or security-check bypass is performed.
+ </p>
+ <button class="primary" onclick="openFacebook()">OPEN FACEBOOK</button>
+</div>
 
-<section id="database" class="page">
-  <div class="card">
-    <h2>Local Database</h2>
-    <p>Your saved account records are stored locally on this device.</p>
-
-    <button class="btn full" onclick="exportData()">EXPORT JSON BACKUP</button>
-
-    <label>Import JSON Backup</label>
-    <input type="file" id="importFile" accept=".json,application/json">
-    <button class="btn secondary full" onclick="importData()">IMPORT BACKUP</button>
-  </div>
-
-  <div class="card">
-    <h3>DATABASE INFORMATION</h3>
-    <div id="dbInfo" class="muted">Checking database...</div>
-  </div>
-</section>
-
-<section id="settings" class="page">
-  <div class="card">
-    <h2>System Diagnostics</h2>
-    <button class="btn full" onclick="runDiagnostics()">RUN SYSTEM CHECK</button>
-    <div id="diagnostics" class="muted" style="margin-top:12px">Not checked yet.</div>
-  </div>
-
-  <div class="card">
-    <h3>ACTIVITY LOGS</h3>
-    <div id="allLogs"></div>
-    <button class="btn danger full" onclick="clearLogs()">CLEAR ACTIVITY LOGS</button>
-  </div>
-
-  <div class="card">
-    <h3>LOCAL DATA</h3>
-    <p>Clearing app data may permanently remove locally saved records. Export a backup first.</p>
-    <button class="btn danger full" onclick="clearAllData()">CLEAR ALL LOCAL DATA</button>
-  </div>
-</section>
-
-</main>
-
-<footer>HARRY PROJECT © 2026 — PERSONAL ANDROID DASHBOARD</footer>
+<footer>HARRY PROJECT • VERSION 2.0 • LOCAL STORAGE</footer>
+</div>
 
 <script>
-const DB_NAME = "HarryProjectDB";
-const STORE_NAME = "accounts";
-let db;
+let photoData = "";
 
-function showPage(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
-  document.getElementById(id).classList.add("active");
-  if(button) button.classList.add("active");
-
-  refreshDashboard();
-}
-
-function openExternal(url){
-  if(window.AndroidBridge && AndroidBridge.openExternal){
-    AndroidBridge.openExternal(url);
-  }else{
-    window.open(url,"_blank");
-  }
-}
-
-function openDatabase(){
-  return new Promise((resolve,reject)=>{
-    const request=indexedDB.open(DB_NAME,1);
-
-    request.onupgradeneeded=e=>{
-      const database=e.target.result;
-      if(!database.objectStoreNames.contains(STORE_NAME)){
-        database.createObjectStore(STORE_NAME,{
-          keyPath:"id",
-          autoIncrement:true
-        });
-      }
-    };
-
-    request.onsuccess=e=>{
-      db=e.target.result;
-      resolve(db);
-    };
-
-    request.onerror=()=>reject(request.error);
-  });
-}
-
-function getAccounts(){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE_NAME,"readonly");
-    const request=tx.objectStore(STORE_NAME).getAll();
-    request.onsuccess=()=>resolve(request.result||[]);
-    request.onerror=()=>reject(request.error);
-  });
-}
-
-function addAccount(data){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE_NAME,"readwrite");
-    const request=tx.objectStore(STORE_NAME).add(data);
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error);
-  });
-}
-
-function deleteAccount(id){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE_NAME,"readwrite");
-    const request=tx.objectStore(STORE_NAME).delete(Number(id));
-    request.onsuccess=()=>resolve();
-    request.onerror=()=>reject(request.error);
-  });
-}
-
-function getLogs(){
-  try{return JSON.parse(localStorage.getItem("harry_logs")||"[]")}
-  catch(e){return []}
-}
-
-function addLog(message){
-  const logs=getLogs();
-  logs.unshift({
-    message,
-    date:new Date().toLocaleString()
-  });
-  localStorage.setItem("harry_logs",JSON.stringify(logs.slice(0,100)));
-  refreshDashboard();
-}
-
-async function saveAccount(){
-  const name=document.getElementById("accName").value.trim();
-  const email=document.getElementById("accEmail").value.trim();
-  const birthday=document.getElementById("accBirthday").value;
-
-  if(!name || !email){
-    alert("Please enter an account name and email.");
-    return;
-  }
-
-  try{
-    await addAccount({
-      name,
-      email,
-      birthday,
-      createdAt:new Date().toISOString()
-    });
-
-    document.getElementById("accName").value="";
-    document.getElementById("accEmail").value="";
-    document.getElementById("accBirthday").value="";
-
-    addLog("New account record saved");
-    await renderAccounts();
-    alert("Account saved successfully!");
-  }catch(error){
-    alert("Unable to save account: "+error.message);
-  }
-}
-
-async function renderAccounts(){
-  const list=document.getElementById("accountList");
-  try{
-    const accounts=await getAccounts();
-
-    if(!accounts.length){
-      list.textContent="No saved accounts.";
-      return;
-    }
-
-    list.innerHTML="";
-    accounts.forEach(acc=>{
-      const item=document.createElement("div");
-      item.className="account";
-
-      const title=document.createElement("strong");
-      title.textContent=acc.name;
-
-      const details=document.createElement("small");
-      details.textContent=acc.email+(acc.birthday?" • "+acc.birthday:"");
-
-      const remove=document.createElement("button");
-      remove.className="btn danger";
-      remove.textContent="DELETE";
-      remove.onclick=async()=>{
-        if(confirm("Delete this saved record?")){
-          await deleteAccount(acc.id);
-          addLog("Account record deleted");
-          renderAccounts();
-        }
-      };
-
-      item.append(title,details,remove);
-      list.appendChild(item);
-    });
-  }catch(error){
-    list.textContent="Database error: "+error.message;
-  }
-}
+const $ = id => document.getElementById(id);
 
 function generatePassword(){
-  const length=Number(document.getElementById("passLength").value);
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
-  const values=new Uint32Array(length);
+ const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+ const random = new Uint32Array(20);
+ crypto.getRandomValues(random);
+ let result = "";
+ for(let i=0;i<20;i++){
+  result += chars[random[i] % chars.length];
+ }
+ $("password").value = result;
+ $("password").type = "text";
+}
 
-  if(window.crypto && crypto.getRandomValues){
-    crypto.getRandomValues(values);
+function togglePassword(){
+ const field = $("password");
+ const button = field.nextElementSibling;
+ if(field.type === "password"){
+  field.type = "text";
+  button.textContent = "Hide";
+ }else{
+  field.type = "password";
+  button.textContent = "Show";
+ }
+}
+
+async function copyPassword(){
+ const value = $("password").value;
+ if(!value){alert("Generate a password first.");return;}
+ try{
+  if(window.AndroidBridge){
+   AndroidBridge.copyText(value);
   }else{
-    alert("Secure password generation is not supported on this device.");
-    return;
+   await navigator.clipboard.writeText(value);
+   alert("Password copied!");
   }
-
-  let password="";
-  for(let i=0;i<length;i++){
-    password+=chars[values[i]%chars.length];
-  }
-
-  document.getElementById("generatedPassword").value=password;
-  addLog("Password generated");
+ }catch(e){
+  alert("Copy failed. Please copy it manually.");
+ }
 }
 
-function copyText(text){
-  if(window.AndroidBridge && AndroidBridge.copyText){
-    AndroidBridge.copyText(text);
-    return;
-  }
+$("photo").addEventListener("change",function(e){
+ const file = e.target.files[0];
+ if(!file)return;
 
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text)
-      .then(()=>alert("Copied!"))
-      .catch(()=>alert("Copy not available."));
-  }else{
-    alert("Clipboard access is not available here.");
-  }
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
+ }
+
+ if(file.size > 2*1024*1024){
+  alert("Please select an image smaller than 2 MB.");
+  this.value="";
+  return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = function(){
+  photoData = reader.result;
+  $("preview").src = photoData;
+ };
+ reader.readAsDataURL(file);
+});
+
+function calculateAge(date){
+ const today = new Date();
+ const birth = new Date(date+"T00:00:00");
+ let age = today.getFullYear()-birth.getFullYear();
+ const month = today.getMonth()-birth.getMonth();
+
+ if(month<0 || (month===0 && today.getDate()<birth.getDate())){
+  age--;
+ }
+ return age;
 }
 
-function copyPassword(){
-  const value=document.getElementById("generatedPassword").value;
-  if(!value){
-    alert("Generate a password first.");
-    return;
-  }
-  copyText(value);
+function saveRecord(){
+ const first = $("first").value.trim();
+ const middle = $("middle").value.trim();
+ const last = $("last").value.trim();
+ const birthday = $("birthday").value;
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!first || !last || !birthday || !email || !password){
+  alert("Please complete all required fields.");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Please enter a valid email address.");
+  return;
+ }
+
+ if(calculateAge(birthday)<18){
+  alert("This assistant requires an age of at least 18.");
+  return;
+ }
+
+ const record = {
+  id:Date.now(),
+  first,middle,last,birthday,email,password,
+  photo:photoData,
+  created:new Date().toLocaleString()
+ };
+
+ try{
+  const records = JSON.parse(localStorage.getItem("harryRecords")||"[]");
+  records.push(record);
+  localStorage.setItem("harryRecords",JSON.stringify(records));
+
+  $("message").textContent="Details saved successfully!";
+  showRecords();
+ }catch(error){
+  alert("Storage is full. Try removing old records or using a smaller photo.");
+ }
 }
 
-function previewImage(event){
-  const file=event.target.files[0];
-  if(!file)return;
+function showRecords(){
+ const records = JSON.parse(localStorage.getItem("harryRecords")||"[]");
+ const box = $("records");
 
-  if(!file.type.startsWith("image/")){
-    alert("Please select an image.");
-    return;
-  }
+ if(!records.length){
+  box.innerHTML='<p class="small">No saved records yet.</p>';
+  return;
+ }
 
-  const reader=new FileReader();
-  reader.onload=e=>{
-    const image=document.getElementById("imagePreview");
-    image.src=e.target.result;
-    image.style.display="block";
-    addLog("Profile image preview updated");
-  };
-  reader.readAsDataURL(file);
+ box.innerHTML="";
+
+ records.slice().reverse().forEach(record=>{
+  const div=document.createElement("div");
+  div.className="record";
+
+  const name = [record.first,record.middle,record.last]
+   .filter(Boolean).join(" ");
+
+  const title=document.createElement("strong");
+  title.textContent=name;
+
+  const details=document.createElement("p");
+  details.className="small";
+  details.textContent=
+   "Email: "+record.email+
+   " | Birthday: "+record.birthday+
+   " | Saved: "+record.created;
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Delete record";
+  remove.style.marginTop="8px";
+  remove.onclick=()=>deleteRecord(record.id);
+
+  div.append(title,details,remove);
+  box.appendChild(div);
+ });
 }
 
-async function exportData(){
-  try{
-    const accounts=await getAccounts();
-    const backup={
-      app:"HARRY PROJECT",
-      version:"1.0",
-      exportedAt:new Date().toISOString(),
-      accounts,
-      logs:getLogs()
-    };
+function deleteRecord(id){
+ if(!confirm("Delete this saved record?"))return;
 
-    const blob=new Blob(
-      [JSON.stringify(backup,null,2)],
-      {type:"application/json"}
-    );
-
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download="harry-project-backup.json";
-    link.click();
-    URL.revokeObjectURL(url);
-
-    addLog("JSON backup exported");
-  }catch(error){
-    alert("Export failed: "+error.message);
-  }
+ let records=JSON.parse(localStorage.getItem("harryRecords")||"[]");
+ records=records.filter(item=>item.id!==id);
+ localStorage.setItem("harryRecords",JSON.stringify(records));
+ showRecords();
 }
 
-async function importData(){
-  const file=document.getElementById("importFile").files[0];
-  if(!file){
-    alert("Please select a JSON backup file.");
-    return;
-  }
-
-  try{
-    const text=await file.text();
-    const backup=JSON.parse(text);
-
-    if(!Array.isArray(backup.accounts)){
-      throw new Error("Invalid backup format.");
-    }
-
-    for(const account of backup.accounts){
-      await addAccount({
-        name:String(account.name||"Imported account"),
-        email:String(account.email||""),
-        birthday:String(account.birthday||""),
-        createdAt:account.createdAt||new Date().toISOString()
-      });
-    }
-
-    addLog("JSON backup imported");
-    await renderAccounts();
-    alert("Backup imported successfully!");
-  }catch(error){
-    alert("Import failed: "+error.message);
-  }
+function openFacebook(){
+ const url="https://www.facebook.com/reg/";
+ if(window.AndroidBridge){
+  AndroidBridge.openExternal(url);
+ }else{
+  window.open(url,"_blank");
+ }
 }
 
-async function refreshDashboard(){
-  try{
-    const accounts=await getAccounts();
-    const logs=getLogs();
-
-    document.getElementById("accountCount").textContent=accounts.length;
-    document.getElementById("logCount").textContent=logs.length;
-
-    document.getElementById("recentLogs").textContent=
-      logs.length?logs.slice(0,3).map(x=>x.message+" — "+x.date).join(" | "):"No activity yet.";
-
-    document.getElementById("allLogs").innerHTML="";
-
-    logs.slice(0,30).forEach(log=>{
-      const row=document.createElement("div");
-      row.className="log";
-      row.textContent=log.date+" — "+log.message;
-      document.getElementById("allLogs").appendChild(row);
-    });
-
-    document.getElementById("dbInfo").textContent=
-      "Database: "+DB_NAME+" | Saved records: "+accounts.length;
-  }catch(error){
-    console.error(error);
-  }
-}
-
-function runDiagnostics(){
-  const results=[
-    "JavaScript: "+(typeof window!=="undefined"?"Available":"Unavailable"),
-    "IndexedDB: "+(window.indexedDB?"Available":"Unavailable"),
-    "Local Storage: "+(window.localStorage?"Available":"Unavailable"),
-    "Network: "+(navigator.onLine?"Online":"Offline"),
-    "Secure Random: "+(window.crypto && crypto.getRandomValues?"Available":"Unavailable"),
-    "Android Bridge: "+(window.AndroidBridge?"Connected":"Browser mode")
-  ];
-
-  document.getElementById("diagnostics").innerHTML="";
-  results.forEach(result=>{
-    const row=document.createElement("div");
-    row.className="log";
-    row.textContent="✓ "+result;
-    document.getElementById("diagnostics").appendChild(row);
-  });
-
-  addLog("System diagnostics completed");
-}
-
-function clearLogs(){
-  if(!confirm("Clear all activity logs?"))return;
-  localStorage.removeItem("harry_logs");
-  refreshDashboard();
-}
-
-async function clearAllData(){
-  if(!confirm("This will delete all locally saved account records and logs. Continue?"))return;
-
-  try{
-    await new Promise((resolve,reject)=>{
-      const tx=db.transaction(STORE_NAME,"readwrite");
-      const request=tx.objectStore(STORE_NAME).clear();
-      request.onsuccess=()=>resolve();
-      request.onerror=()=>reject(request.error);
-    });
-
-    localStorage.removeItem("harry_logs");
-    await renderAccounts();
-    refreshDashboard();
-    alert("Local data cleared.");
-  }catch(error){
-    alert("Unable to clear data: "+error.message);
-  }
-}
-
-async function initializeApp(){
-  try{
-    await openDatabase();
-    await renderAccounts();
-    await refreshDashboard();
-    addLog("HARRY PROJECT initialized");
-  }catch(error){
-    alert("Database initialization failed: "+error.message);
-  }
-}
-
-window.addEventListener("online",refreshDashboard);
-window.addEventListener("offline",refreshDashboard);
-
-initializeApp();
+showRecords();
 </script>
-
 </body>
 </html>
